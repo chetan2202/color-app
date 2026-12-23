@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <!-- Nothing leaves the phone: the page may only fetch its own files. This also stops the
+         hand-tracking library from sending usage logs to Google. -->
+    <meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:; form-action 'none'" />
+    <meta name="theme-color" content="#1d1b22" />
+    <meta name="description" content="Point your camera at a wall, table or paper and paint on it with your finger." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" type="image/png" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <title>ColorApp - paint on any surface</title>
+    <script type="module" crossorigin src="/color-app/assets/index-CmOhynrd.js"></script>
+    <link rel="stylesheet" crossorigin href="/color-app/assets/index-C8nNDhH1.css">
+  <link rel="manifest" href="/color-app/manifest.webmanifest"></head>
+  <body data-stage="start">
+    <video id="video" playsinline muted autoplay></video>
+    <canvas id="view"></canvas>
+    <canvas id="over"></canvas>
+
+    <section id="start" class="sheet">
+      <h1>ColorApp</h1>
+      <p id="startMsg">Opening the camera…</p>
+      <button id="startBtn" class="big" hidden>Open camera</button>
+    </section>
+
+    <div id="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <section id="aim" class="card low">
+      <h2>First, make a mark</h2>
+      <p id="aimMsg">Draw a small X or stick something on the surface. Fit it in the square. This is how your painting stays in place.</p>
+      <button id="lock" class="big">Use this mark</button>
+    </section>
+
+    <div id="palette" hidden>
+      <div id="tubes"></div>
+      <button id="swap"><span id="setName"></span><b>Swap</b></button>
+    </div>
+
+    <section id="find" class="card low" hidden>
+      <img id="thumb" alt="Your mark" />
+      <div><h2>Find your mark</h2><p>Point the camera at it and your painting comes back.</p></div>
+    </section>
+
+    <div id="tip" role="status"></div>
+    <button id="hold" hidden>Hold here to paint</button>
+    <nav id="bar">
+      <button id="undo" disabled><svg viewBox="0 0 24 24"><path d="M8 5 4 9l4 4M4 9h10a5 5 0 0 1 0 10h-3" /></svg>Undo</button>
+      <button id="colors" aria-expanded="false"><svg viewBox="0 0 24 24" class="dots"><circle cx="8" cy="8" r="4.6"/><circle cx="16.5" cy="8.5" r="3.8"/><circle cx="8.5" cy="16.5" r="3.8"/><circle cx="16.5" cy="16.5" r="4.4"/></svg>Colours</button>
+      <button id="photo"><svg viewBox="0 0 24 24"><path d="M12 4v11m-4-4 4 4 4-4M5 19h14" /></svg>Save</button>
+      <button id="more"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14" /></svg>More</button>
+    </nav>
+
+    <dialog id="menu">
+      <h2>How to paint</h2>
+      <ol>
+        <li>Open <b>Colours</b> and move your finger, in front of the camera, onto a paint.</li>
+        <li>Dip again for more paint. Dip in two paints to mix them.</li>
+        <li><b>Point</b> with one finger, rest it for a moment, then paint. <b>Open your hand</b> to move without painting.</li>
+        <li>Dip in the <b>cloth</b> to clean your finger.</li>
+      </ol>
+      <label class="switch"><input type="checkbox" id="holdMode" /><span>Paint only while I hold a button on the phone</span></label>
+      <button id="clear">Wipe the painting</button>
+      <button id="fresh">New mark, new painting</button>
+      <button id="close" class="big">Back to painting</button>
+    </dialog>
+
+    <noscript>ColorApp needs JavaScript turned on.</noscript>
+  </body>
+</html>
