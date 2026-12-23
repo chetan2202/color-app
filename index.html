@@ -13,8 +13,8 @@
     <link rel="icon" type="image/png" href="icons/icon-192.png" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <title>ColorApp - paint on any surface</title>
-    <script type="module" crossorigin src="/color-app/assets/index-DahfWeft.js"></script>
-    <link rel="stylesheet" crossorigin href="/color-app/assets/index-C8nNDhH1.css">
+    <script type="module" crossorigin src="/color-app/assets/index-Bddv9QjL.js"></script>
+    <link rel="stylesheet" crossorigin href="/color-app/assets/index-wWdc15BU.css">
   <link rel="manifest" href="/color-app/manifest.webmanifest"></head>
   <body data-stage="start">
     <video id="video" playsinline muted autoplay></video>
@@ -30,7 +30,7 @@
     <div id="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <section id="aim" class="card low">
       <h2>First, make a mark</h2>
-      <p id="aimMsg">Draw a small X or stick something on the surface. Fit it in the square. This is how your painting stays in place.</p>
+      <p id="aimMsg">Lay a few colourful pens around the edge. Then draw a small X, or put any small thing down, and fit it in the square. It keeps your painting in place.</p>
       <button id="lock" class="big">Use this mark</button>
     </section>
 
@@ -56,13 +56,14 @@
     <dialog id="menu">
       <h2>How to paint</h2>
       <ol>
-        <li>Open <b>Colours</b> and move your finger, in front of the camera, onto a paint.</li>
-        <li>Dip again for more paint. Dip in two paints to mix them.</li>
+        <li>Touch something colourful on the surface, like the cap of a pen. Its colour goes onto your finger. Or open <b>Colours</b> and touch a paint there.</li>
+        <li>Touch again for more paint. Touch two colours to mix them.</li>
         <li>Then paint with your finger on the surface, keeping your <b>whole hand</b> in view. <b>Open your hand</b> wide to move without painting.</li>
         <li>You can also draw with a finger on the phone screen.</li>
         <li>Dip in the <b>cloth</b> to clean your finger.</li>
       </ol>
       <label class="switch"><input type="checkbox" id="holdMode" /><span>Paint only while I hold a button on the phone</span></label>
+      <label class="switch"><input type="checkbox" id="realMode" /><span>Pick up colour from real things</span></label>
       <button id="clear">Wipe the painting</button>
       <button id="fresh">New mark, new painting</button>
       <button id="close" class="big">Back to painting</button>
